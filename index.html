@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vandya M - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #7c2d12 100%);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ec4899;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #7c2d12 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 10%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, -30px); }
+        }
+
+        .portfolio-label {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-content h1 {
+            font-size: 7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-hero {
+            display: flex;
+            gap: 3rem;
+            margin: 2rem 0;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .contact-info-hero i {
+            margin-right: 0.5rem;
+            color: #ec4899;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .section {
+            padding: 6rem 4rem;
+            background: #ffffff;
+        }
+
+        .section-dark {
+            background: #f5f5f7;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #1a1a1a;
+            margin-bottom: 4rem;
+            font-weight: 700;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .skill-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .icon-blue {
+            background: #e0e7ff;
+            color: #4f46e5;
+        }
+
+        .icon-purple {
+            background: #f3e8ff;
+            color: #9333ea;
+        }
+
+        .icon-pink {
+            background: #fce7f3;
+            color: #ec4899;
+        }
+
+        .icon-indigo {
+            background: #e0e7ff;
+            color: #6366f1;
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .experience-section {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #fff;
+        }
+
+        .experience-section .section-title {
+            color: #fff;
+        }
+
+        .experience-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .experience-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .exp-title {
+            font-size: 1.8rem;
+            color: #a855f7;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .exp-company {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .exp-date {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+        }
+
+        .exp-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exp-content li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .exp-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #a855f7;
+            font-weight: bold;
+        }
+
+        .projects-section {
+            background: #fff;
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 20px;
+            padding: 3rem;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .project-content ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-content li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .project-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #a855f7;
+            font-weight: bold;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tech-tag {
+            padding: 0.6rem 1.2rem;
+            background: #f3e8ff;
+            color: #7c3aed;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .education-section {
+            background: #f5f5f7;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .education-card {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .degree {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .college {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .edu-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .gpa {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: #fff;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .certifications {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .certifications h3 {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cert-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cert-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #444;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cert-list li:last-child {
+            border-bottom: none;
+        }
+
+        .cert-list li::before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            color: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #a855f7;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #7c2d12 100%);
+            padding: 2rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 6rem 2rem 4rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .section {
+                padding: 4rem 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-info-hero {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">VM.</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="portfolio-label">PORTFOLIO</div>
+            <h1>Vandya M</h1>
+            <h2>Java Backend Developer | ML Enthusiast</h2>
+            <div class="contact-info-hero">
+                <div><i class="fas fa-map-marker-alt"></i> Vitla, Karnataka, India</div>
+                <div><i class="fas fa-envelope"></i> vandyamayya02@gmail.com</div>
+            </div>
+            <div class="hero-buttons">
+                
+                <a href="https://github.com/Vandya-mayya" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
+                <a href="http://www.linkedin.com/in/vandya-m-287674269" target="_blank" class="btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon icon-blue">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Java</h3>
+                    <p>LANGUAGES</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-purple">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3>Python</h3>
+                    <p>LANGUAGES</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-pink">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Spring Boot</h3>
+                    <p>BACKEND</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-indigo">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Flask</h3>
+                    <p>BACKEND</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-blue">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>MySQL</h3>
+                    <p>DATABASE</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-purple">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>MongoDB</h3>
+                    <p>DATABASE</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-pink">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Machine Learning</h3>
+                    <p>SPECIALIZATION</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-indigo">
+                        <i class="fab fa-git-alt"></i>
+                    </div>
+                    <h3>Git & GitHub</h3>
+                    <p>TOOLS</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon icon-blue">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>RESTful APIs</h3>
+                    <p>BACKEND</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section experience-section" id="experience">
+        <div class="container">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="experience-card">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">AI-ML Intern</div>
+                        <div class="exp-company">Zephyr Technologies and Solutions Pvt Ltd | Mangalore, India</div>
+                    </div>
+                    <div class="exp-date">December 2024 – January 2025</div>
+                </div>
+                <div class="exp-content">
+                    <ul>
+                        <li>Engineered an end-to-end Loan Approval Prediction System using Python, scikit-learn, Pandas, and Matplotlib, improving loan approval accuracy to 92% and reducing manual verification effort</li>
+                        <li>Improved model performance through data preprocessing, feature engineering, and hyperparameter tuning, ensuring consistent and reliable predictions</li>
+                        <li>Streamlined the ML workflow by automating dataset preparation, training, validation, and deployment, enhancing development efficiency and reproducibility</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">KSRTC Bus Notification System</div>
+                        </div>
+                        <div class="project-date">December 2024 - March 2025</div>
+                    </div>
+                    <div class="project-content">
+                        <ul>
+                            <li>Architected a Spring Boot web application for bus search and delay notifications, improving commuter information access</li>
+                            <li>Deployed optimized RESTful APIs that reduced response latency by 30%, enhancing system scalability and user experience</li>
+                            <li>Achieved Runner-up at IEEE I2Connect and selected for the Project to Product initiative</li>
+                        </ul>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">Spring Data JPA</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">HTML/CSS/JS</span>
+                            <span class="tech-tag">Maven</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">Predicting Microplastic Contamination in Soil</div>
+                        </div>
+                        <div class="project-date">March 2025 - September 2025</div>
+                    </div>
+                    <div class="project-content">
+                        <ul>
+                            <li>Developed a regression-based ML model to predict soil microplastic levels using key chemical parameters</li>
+                            <li>Evaluated models including Random Forest, Gradient Boosting, and XGBoost, achieving reliable predictions</li>
+                            <li>Built a Flask interface for real-time contamination detection and crop recommendations to support sustainable farming</li>
+                        </ul>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">scikit-learn</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">Kitchen Pantry Management</div>
+                        </div>
+                        <div class="project-date">July 2025 - August 2025</div>
+                    </div>
+                    <div class="project-content">
+                        <ul>
+                            <li>Designed a web-based inventory system to track and manage pantry items efficiently</li>
+                            <li>Implemented user authentication and CRUD operations with MongoDB, improving usability and organization</li>
+                            <li>Upgraded UI and database queries for a faster, more responsive experience</li>
+                        </ul>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">AI News Category Classification using NLP </div>
+                        </div>
+                        <div class="project-date">February 2025- April 2025</div>
+                    </div>
+                    <div class="project-content">
+                        <ul>
+                            <li>Built a text classification model to categorize news articles into Sports, Politics, and Technology. 
+ </li>
+                            <li>Applied NLP techniques like tokenization and TF-IDF vectorization to improve accuracy</li>
+                            <li>Integrated the model into a Flask web app</li>
+                        </ul>
+                        <div class="tech-tags">
+                           
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">Natural Language Toolkit (NLTK)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section education-section" id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <div class="degree">Master of Computer Application</div>
+                    <div class="college">Vivekananda College of Engineering and Technology</div>
+                    <div class="edu-date">December 2023 - November 2025 | Puttur, India</div>
+                    <span class="gpa">GPA: 9.00/10.00</span>
+                </div>
+                <div class="education-card">
+                    <div class="degree">Bachelor of Science</div>
+                    <div class="college">Vivekananda College of Arts, Science and Commerce</div>
+                    <div class="edu-date">September 2020 - July 2023 | Puttur, India</div>
+                    <span class="gpa">GPA: 9.3/10.00</span>
+                </div>
+            </div>
+
+            <div class="certifications">
+                <h3>Certifications</h3>
+                <ul class="cert-list">
+                    <li>Python for Beginners (Great Learning)</li>
+                    <li>Project Excellence: Mastering your minor and major projects with Real-World Case Studies (Exceler)</li>
+                    <li>Geodata Processing using Python and Machine Learning (ISRO)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div><a href="mailto:vandyamayya02@gmail.com">vandyamayya02@gmail.com</a></div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <div><a href="http://www.linkedin.com/in/vandya-m-287674269" target="_blank">LinkedIn Profile</a></div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>Vitla, Karnataka, India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Vandya M. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-card, .experience-card, .project-card, .education-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
